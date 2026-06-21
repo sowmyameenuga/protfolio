@@ -1,32 +1,42 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Projects() {
   const projects = [
     {
       title: "AI-powered Zero Trust Network Security",
-      description: "Developed a network intrusion detection system leveraging Random Forest and LSTM neural networks to implement zero trust security architecture, achieving high accuracy in threat detection.",
-      tags: ["Python", "Machine Learning", "Random Forest", "LSTM", "TensorFlow"],
-      github: "#",
-      demo: "#"
+      details: [
+        "Built a network intrusion detection system using Random Forest and LSTM neural networks.",
+        "Implemented zero trust security architecture to ensure no implicit trust across network layers.",
+        "Achieved high classification accuracy in distinguishing normal traffic from malicious packets.",
+        "Preprocessed real-world network datasets (NSL-KDD) with feature scaling and encoding.",
+        "Compared model performance using metrics such as accuracy, precision, recall, and F1-score.",
+      ],
+      tags: ["Python", "Machine Learning", "Random Forest", "LSTM", "TensorFlow", "NSL-KDD"],
     },
     {
       title: "Deadline-Aware Task Management System",
-      description: "Built a cloud-based task management system with intelligent deadline prioritization and automated scheduling, leveraging cloud computing for scalability and real-time collaboration.",
+      details: [
+        "Designed a cloud-based task management platform with intelligent deadline prioritization.",
+        "Implemented automated scheduling algorithms that dynamically reorder tasks by urgency.",
+        "Leveraged cloud infrastructure for scalable storage and real-time multi-user collaboration.",
+        "Built a clean dashboard interface for tracking task progress, deadlines, and assignments.",
+        "Integrated REST API endpoints for seamless communication between frontend and backend.",
+      ],
       tags: ["Cloud Computing", "Java", "SQL", "REST API"],
-      github: "#",
-      demo: "#"
     },
     {
       title: "Login & Signup System",
-      description: "Designed and implemented a secure user authentication system with registration, login, session management, and password hashing for robust user data protection.",
+      details: [
+        "Developed a complete user authentication system with registration and login flows.",
+        "Implemented server-side session management and secure password hashing (MD5/bcrypt).",
+        "Designed a MySQL database schema to store user credentials and profile data safely.",
+        "Built responsive frontend forms with client-side and server-side validation.",
+        "Protected routes to prevent unauthorized access to authenticated-only pages.",
+      ],
       tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-      github: "#",
-      demo: "#"
-    }
+    },
   ];
 
   return (
@@ -51,37 +61,35 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
+              data-testid={`card-project-${idx}`}
             >
               <Card className="h-full flex flex-col overflow-hidden hover:shadow-lg transition-all duration-300 border-border group bg-card">
                 <CardHeader>
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">{project.title}</CardTitle>
+                  <CardTitle className="text-xl group-hover:text-primary transition-colors leading-snug">
+                    {project.title}
+                  </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-1">
-                  <CardDescription className="text-base text-muted-foreground mb-6">
-                    {project.description}
-                  </CardDescription>
-                  <div className="flex flex-wrap gap-2">
+                <CardContent className="flex-1 flex flex-col gap-4">
+                  <ul className="space-y-2">
+                    {project.details.map((point, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-2 pt-2 mt-auto">
                     {project.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 border-none">
+                      <Badge
+                        key={tag}
+                        variant="secondary"
+                        className="bg-primary/10 text-primary hover:bg-primary/20 border-none text-xs"
+                      >
                         {tag}
                       </Badge>
                     ))}
                   </div>
                 </CardContent>
-                <CardFooter className="pt-6 border-t border-border/50 gap-4">
-                  <Button variant="outline" size="sm" asChild className="flex-1">
-                    <a href={project.github} target="_blank" rel="noreferrer">
-                      <Github className="w-4 h-4 mr-2" />
-                      Code
-                    </a>
-                  </Button>
-                  <Button size="sm" asChild className="flex-1">
-                    <a href={project.demo} target="_blank" rel="noreferrer">
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      Demo
-                    </a>
-                  </Button>
-                </CardFooter>
               </Card>
             </motion.div>
           ))}

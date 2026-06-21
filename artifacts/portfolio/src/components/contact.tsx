@@ -26,7 +26,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function Contact() {
   const { toast } = useToast();
-  
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -46,9 +46,21 @@ export default function Contact() {
   }
 
   const socialLinks = [
-    { icon: <FaGithub className="w-6 h-6" />, href: "#", label: "GitHub" },
-    { icon: <FaLinkedin className="w-6 h-6" />, href: "#", label: "LinkedIn" },
-    { icon: <FaEnvelope className="w-6 h-6" />, href: "mailto:#", label: "Email" },
+    {
+      icon: <FaGithub className="w-6 h-6" />,
+      href: "https://github.com/sowmyameenuga",
+      label: "GitHub",
+    },
+    {
+      icon: <FaLinkedin className="w-6 h-6" />,
+      href: "https://www.linkedin.com/in/sowmya-meenuga-50b1062a1/",
+      label: "LinkedIn",
+    },
+    {
+      icon: <FaEnvelope className="w-6 h-6" />,
+      href: "mailto:meenugasowmya7@gmail.com",
+      label: "Email",
+    },
   ];
 
   return (
@@ -81,7 +93,7 @@ export default function Contact() {
               <p className="text-muted-foreground">
                 Feel free to reach out to me for collaborations, questions, or simply to say hello.
               </p>
-              
+
               <div className="flex gap-4 mt-4">
                 {socialLinks.map((link, idx) => (
                   <a
@@ -89,12 +101,20 @@ export default function Contact() {
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
+                    data-testid={`link-social-${link.label.toLowerCase()}`}
                     className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm"
                     aria-label={link.label}
                   >
                     {link.icon}
                   </a>
                 ))}
+              </div>
+
+              <div className="mt-2 space-y-2 text-sm text-muted-foreground">
+                <p className="flex items-center gap-2">
+                  <FaEnvelope className="text-primary shrink-0" />
+                  meenugasowmya7@gmail.com
+                </p>
               </div>
             </div>
           </motion.div>
@@ -116,7 +136,7 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel>Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" {...field} className="bg-background" />
+                          <Input data-testid="input-name" placeholder="John Doe" {...field} className="bg-background" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -129,7 +149,7 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel>Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="john@example.com" {...field} className="bg-background" />
+                          <Input data-testid="input-email" placeholder="john@example.com" {...field} className="bg-background" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -143,17 +163,18 @@ export default function Contact() {
                     <FormItem>
                       <FormLabel>Message</FormLabel>
                       <FormControl>
-                        <Textarea 
-                          placeholder="How can I help you?" 
-                          className="min-h-[150px] bg-background" 
-                          {...field} 
+                        <Textarea
+                          data-testid="input-message"
+                          placeholder="How can I help you?"
+                          className="min-h-[150px] bg-background"
+                          {...field}
                         />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" size="lg" className="w-full md:w-auto">
+                <Button data-testid="button-submit" type="submit" size="lg" className="w-full md:w-auto">
                   Send Message
                 </Button>
               </form>
